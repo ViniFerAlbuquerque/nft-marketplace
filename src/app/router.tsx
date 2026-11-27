@@ -11,14 +11,11 @@ import NFTDetails from "../pages/NFTDetails";
 import Cart from "../pages/Cart";
 import Checkout from "../pages/Checkout";
 import OrderConfirmation from "../pages/OrderConfirmation";
-import Login from "../pages/Login";
+import LoginModalPage from "../pages/LoginModalPage";
 import Register from "../pages/Register";
 import Profile from "../pages/Profile";
 import Wallets from "../pages/Wallets";
 import Header from "../components/layout/Header";
-
-
-
 
 const rootRoute = createRootRoute({
   component: () => (
@@ -28,7 +25,6 @@ const rootRoute = createRootRoute({
     </>
   ),
 });
-
 
 const routes = [
   createRoute({
@@ -59,7 +55,7 @@ const routes = [
   createRoute({
     getParentRoute: () => rootRoute,
     path: "/login",
-    component: Login,
+    component: LoginModalPage,
   }),
   createRoute({
     getParentRoute: () => rootRoute,
