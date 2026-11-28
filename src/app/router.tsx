@@ -12,7 +12,7 @@ import Cart from "../pages/Cart";
 import Checkout from "../pages/Checkout";
 import OrderConfirmation from "../pages/OrderConfirmation";
 import LoginModalPage from "../pages/LoginModalPage";
-import Register from "../pages/Register";
+import RegisterModalPage from "../pages/RegisterModalPage";
 import Profile from "../pages/Profile";
 import Wallets from "../pages/Wallets";
 import Header from "../components/layout/Header";
@@ -60,7 +60,7 @@ const routes = [
   createRoute({
     getParentRoute: () => rootRoute,
     path: "/register",
-    component: Register,
+    component: RegisterModalPage,
   }),
   createRoute({
     getParentRoute: () => rootRoute,

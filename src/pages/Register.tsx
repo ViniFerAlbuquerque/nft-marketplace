@@ -1,17 +1,7 @@
 ﻿
-import { useState, type FormEvent } from "react";
+import { useEffect, useState, type FormEvent } from "react";
 import { Link, useNavigate } from "@tanstack/react-router";
-import {
-  ArrowRight,
-  Eye,
-  EyeOff,
-  LockKeyhole,
-  Mail,
-  ShieldCheck,
-  Sparkles,
-  UserRound,
-} from "lucide-react";
-
+import { Eye, EyeOff, X } from "lucide-react";
 import { register } from "../features/auth/authService";
 
 export default function Register() {
@@ -27,15 +17,43 @@ export default function Register() {
   const [error, setError] = useState("");
   const [isSubmitting, setIsSubmitting] = useState(false);
 
+  // BLOQUEAR ROLAGEM E FECHAR COM ESC
+  useEffect(() => {
+    const previousOverflow = document.body.style.overflow;
+
+    document.body.style.overflow = "hidden";
+
+    function handleKeyDown(event: KeyboardEvent) {
+      if (event.key === "Escape") {
+        void navigate({ to: "/" });
+      }
+    }
+
+    window.addEventListener("keydown", handleKeyDown);
+
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      window.removeEventListener("keydown", handleKeyDown);
+    };
+  }, [navigate]);
+
+  // CADASTRO
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     setError("");
 
+    if (isSubmitting) return;
+
     const cleanName = name.trim();
     const cleanEmail = email.trim().toLowerCase();
 
-    if (!cleanName) {
+    if (cleanName.length < 2) {
       setError("Informe seu nome completo.");
+      return;
+    }
+
+    if (!cleanEmail) {
+      setError("Informe seu e-mail.");
       return;
     }
 
@@ -70,297 +88,333 @@ export default function Register() {
     }
   }
 
+  // ESTILO DOS CAMPOS
+  const inputClass =
+    "h-[40px] w-full rounded-sm border border-[#493022] " +
+    "bg-[#241612] px-3 text-[12px] text-[#f4e9d9] " +
+    "placeholder:text-[#957a61] outline-none transition-colors " +
+    "focus:border-[#d9904b]";
+
+  const socialButtonClass =
+    "flex h-[38px] w-full items-center justify-center gap-3 " +
+    "rounded-sm border border-[#493022] bg-transparent " +
+    "text-[12px] text-[#c8ad92] disabled:cursor-not-allowed";
+
   return (
-    <main className="relative flex min-h-[calc(100dvh-80px)] items-center justify-center overflow-hidden bg-[#120b08] px-4 py-10 font-mono text-[#f4e9d9] sm:px-6 sm:py-14">
-      {/* Elementos decorativos */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -left-32 top-10 h-80 w-80 rounded-full bg-[#d9904b]/10 blur-3xl"
-      />
+    <div className="fixed inset-0 z-[100] flex items-start justify-center overflow-y-auto bg-black/40 px-4 pb-8 pt-10 font-mono text-[#f4e9d9] sm:pt-[160px]">
 
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -right-32 bottom-0 h-96 w-96 rounded-full bg-[#8f4f25]/15 blur-3xl"
-      />
+      {/* MODAL DE CADASTRO */}
+      <section
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="register-title"
+        className="relative flex min-h-[650px] w-full max-w-[500px] flex-col border border-[#493022] bg-[#241612] shadow-2xl"
+      >
 
-      <div className="relative z-10 w-full max-w-[510px]">
-        {/* Marca */}
-        <div className="mb-8 flex justify-center">
-          <Link
-            to="/"
-            aria-label="KURIO - voltar ao início"
-            className="inline-flex items-center gap-3"
-          >
-            <span className="flex h-11 w-11 items-center justify-center rounded-xl border border-[#a86b3b] bg-[#d9904b] text-[#120b08]">
-              <Sparkles size={24} strokeWidth={2} />
-            </span>
+        {/* BOTÃO FECHAR */}
+        <Link
+          to="/"
+          aria-label="Fechar cadastro"
+          className="absolute right-4 top-4 text-[#b99b79] transition-colors hover:text-[#d9904b]"
+        >
+          <X size={18} strokeWidth={1.5} />
+        </Link>
 
-            <span className="text-2xl font-black tracking-[0.18em] text-[#f4e9d9]">
-              KURIO<span className="text-[#d9904b]">.</span>
-            </span>
-          </Link>
-        </div>
+        {/* CONTEÚDO DO MODAL */}
+        <div className="mx-auto w-full max-w-[404px] flex-1 px-5 pb-10 pt-12 sm:px-8">
 
-        <div className="rounded-[22px] border border-[#493022] bg-[#21150f] p-6 shadow-2xl shadow-black/30 sm:p-9">
-          {/* Cabeçalho */}
-          <div className="mb-8 text-center">
-            <p className="mb-3 text-[11px] font-bold uppercase tracking-[0.2em] text-[#d9904b]">
-              Faça parte da comunidade
-            </p>
+          {/* CABEÇALHO */}
+          <div className="text-center">
+            <h1
+              id="register-title"
+              className="flex items-center justify-center gap-2 text-[16px] font-semibold"
+            >
+              <Link
+                to="/login"
+                className="text-[#f4e9d9] transition-colors hover:text-[#d9904b]"
+              >
+                Entrar
+              </Link>
 
-            <h1 className="text-2xl font-extrabold tracking-tight text-[#f4e9d9] sm:text-3xl">
-              Crie seu perfil
+              <span className="text-[#957a61]">
+                |
+              </span>
+
+              <span className="text-[#d9904b]">
+                Criar conta
+              </span>
             </h1>
 
-            <p className="mx-auto mt-3 max-w-sm text-xs leading-6 text-[#b99b79] sm:text-sm">
-              Entre no universo KURIO e comece sua jornada
-              como colecionador de arte digital.
+            <p className="mx-auto mt-8 max-w-[320px] text-[12px] leading-5 text-[#b99b79]">
+              Crie seu perfil de colecionador e comece
+              sua jornada na arte digital.
             </p>
           </div>
 
-          <form onSubmit={handleSubmit} className="space-y-5">
-            {/* Nome */}
+          {/* FORMULÁRIO */}
+          <form
+            onSubmit={handleSubmit}
+            className="mt-6 space-y-3"
+          >
+
+            {/* NOME DO USUÁRIO */}
             <div>
               <label
                 htmlFor="register-name"
-                className="mb-2 block text-xs font-bold text-[#f4e9d9]"
+                className="sr-only"
               >
-                Nome completo
+                Nome do usuário
               </label>
 
-              <div className="relative">
-                <UserRound
-                  size={18}
-                  aria-hidden="true"
-                  className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-[#b99b79]"
-                />
-
-                <input
-                  id="register-name"
-                  type="text"
-                  name="name"
-                  autoComplete="name"
-                  required
-                  minLength={2}
-                  maxLength={100}
-                  value={name}
-                  onChange={(event) => setName(event.target.value)}
-                  placeholder="Seu nome completo"
-                  className="h-12 w-full rounded-lg border border-[#493022] bg-[#120b08] pl-12 pr-4 text-sm text-[#f4e9d9] outline-none transition placeholder:text-[#80664e] focus:border-[#d9904b]"
-                />
-              </div>
+              <input
+                id="register-name"
+                name="name"
+                type="text"
+                autoComplete="name"
+                placeholder="Nome do usuário"
+                required
+                minLength={2}
+                maxLength={100}
+                value={name}
+                onChange={(event) =>
+                  setName(event.target.value)
+                }
+                className={inputClass}
+              />
             </div>
 
-            {/* E-mail */}
+            {/* E-MAIL */}
             <div>
               <label
                 htmlFor="register-email"
-                className="mb-2 block text-xs font-bold text-[#f4e9d9]"
+                className="sr-only"
               >
                 E-mail
               </label>
 
-              <div className="relative">
-                <Mail
-                  size={18}
-                  aria-hidden="true"
-                  className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-[#b99b79]"
-                />
-
-                <input
-                  id="register-email"
-                  type="email"
-                  name="email"
-                  autoComplete="email"
-                  required
-                  value={email}
-                  onChange={(event) => setEmail(event.target.value)}
-                  placeholder="seuemail@exemplo.com"
-                  className="h-12 w-full rounded-lg border border-[#493022] bg-[#120b08] pl-12 pr-4 text-sm text-[#f4e9d9] outline-none transition placeholder:text-[#80664e] focus:border-[#d9904b]"
-                />
-              </div>
+              <input
+                id="register-email"
+                name="email"
+                type="email"
+                autoComplete="email"
+                placeholder="Digite seu e-mail"
+                required
+                value={email}
+                onChange={(event) =>
+                  setEmail(event.target.value)
+                }
+                className={inputClass}
+              />
             </div>
 
-            {/* Senha */}
-            <div>
+            {/* SENHA */}
+            <div className="relative">
               <label
                 htmlFor="register-password"
-                className="mb-2 block text-xs font-bold text-[#f4e9d9]"
+                className="sr-only"
               >
                 Senha
               </label>
 
-              <div className="relative">
-                <LockKeyhole
-                  size={18}
-                  aria-hidden="true"
-                  className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-[#b99b79]"
-                />
+              <input
+                id="register-password"
+                name="password"
+                type={showPassword ? "text" : "password"}
+                autoComplete="new-password"
+                placeholder="Senha"
+                required
+                minLength={8}
+                value={password}
+                onChange={(event) =>
+                  setPassword(event.target.value)
+                }
+                className={`${inputClass} pr-10`}
+              />
 
-                <input
-                  id="register-password"
-                  type={showPassword ? "text" : "password"}
-                  name="password"
-                  autoComplete="new-password"
-                  required
-                  minLength={8}
-                  value={password}
-                  onChange={(event) => setPassword(event.target.value)}
-                  placeholder="Mínimo de 8 caracteres"
-                  className="h-12 w-full rounded-lg border border-[#493022] bg-[#120b08] pl-12 pr-12 text-sm text-[#f4e9d9] outline-none transition placeholder:text-[#80664e] focus:border-[#d9904b]"
-                />
-
-                <button
-                  type="button"
-                  aria-label={
-                    showPassword ? "Ocultar senha" : "Mostrar senha"
-                  }
-                  aria-pressed={showPassword}
-                  onClick={() => setShowPassword((value) => !value)}
-                  className="absolute right-3 top-1/2 flex h-9 w-9 -translate-y-1/2 items-center justify-center text-[#b99b79] transition hover:text-[#d9904b]"
-                >
-                  {showPassword ? (
-                    <EyeOff size={18} />
-                  ) : (
-                    <Eye size={18} />
-                  )}
-                </button>
-              </div>
-
-              <p className="mt-2 text-[11px] text-[#a88b70]">
-                Utilize pelo menos 8 caracteres.
-              </p>
+              <button
+                type="button"
+                onClick={() =>
+                  setShowPassword((value) => !value)
+                }
+                aria-label={
+                  showPassword
+                    ? "Ocultar senha"
+                    : "Mostrar senha"
+                }
+                aria-pressed={showPassword}
+                className="absolute right-3 top-1/2 -translate-y-1/2 text-[#b99b79] hover:text-[#d9904b]"
+              >
+                {showPassword ? (
+                  <EyeOff size={16} aria-hidden="true" />
+                ) : (
+                  <Eye size={16} aria-hidden="true" />
+                )}
+              </button>
             </div>
 
-            {/* Confirmar senha */}
-            <div>
+            {/* CONFIRMAR SENHA */}
+            <div className="relative">
               <label
                 htmlFor="register-confirm-password"
-                className="mb-2 block text-xs font-bold text-[#f4e9d9]"
+                className="sr-only"
               >
                 Confirmar senha
               </label>
 
-              <div className="relative">
-                <LockKeyhole
-                  size={18}
-                  aria-hidden="true"
-                  className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-[#b99b79]"
-                />
+              <input
+                id="register-confirm-password"
+                name="confirmPassword"
+                type={
+                  showConfirmPassword
+                    ? "text"
+                    : "password"
+                }
+                autoComplete="new-password"
+                placeholder="Confirmar senha"
+                required
+                minLength={8}
+                value={confirmPassword}
+                onChange={(event) =>
+                  setConfirmPassword(event.target.value)
+                }
+                className={`${inputClass} pr-10`}
+              />
 
-                <input
-                  id="register-confirm-password"
-                  type={showConfirmPassword ? "text" : "password"}
-                  name="confirmPassword"
-                  autoComplete="new-password"
-                  required
-                  minLength={8}
-                  value={confirmPassword}
-                  onChange={(event) =>
-                    setConfirmPassword(event.target.value)
-                  }
-                  placeholder="Repita sua senha"
-                  className="h-12 w-full rounded-lg border border-[#493022] bg-[#120b08] pl-12 pr-12 text-sm text-[#f4e9d9] outline-none transition placeholder:text-[#80664e] focus:border-[#d9904b]"
-                />
-
-                <button
-                  type="button"
-                  aria-label={
-                    showConfirmPassword
-                      ? "Ocultar confirmação da senha"
-                      : "Mostrar confirmação da senha"
-                  }
-                  aria-pressed={showConfirmPassword}
-                  onClick={() =>
-                    setShowConfirmPassword((value) => !value)
-                  }
-                  className="absolute right-3 top-1/2 flex h-9 w-9 -translate-y-1/2 items-center justify-center text-[#b99b79] transition hover:text-[#d9904b]"
-                >
-                  {showConfirmPassword ? (
-                    <EyeOff size={18} />
-                  ) : (
-                    <Eye size={18} />
-                  )}
-                </button>
-              </div>
+              <button
+                type="button"
+                onClick={() =>
+                  setShowConfirmPassword((value) => !value)
+                }
+                aria-label={
+                  showConfirmPassword
+                    ? "Ocultar confirmação da senha"
+                    : "Mostrar confirmação da senha"
+                }
+                aria-pressed={showConfirmPassword}
+                className="absolute right-3 top-1/2 -translate-y-1/2 text-[#b99b79] hover:text-[#d9904b]"
+              >
+                {showConfirmPassword ? (
+                  <EyeOff size={16} aria-hidden="true" />
+                ) : (
+                  <Eye size={16} aria-hidden="true" />
+                )}
+              </button>
             </div>
 
-            {/* Confirmação */}
-            <label className="flex cursor-pointer items-start gap-3">
+            {/* CONFIRMAÇÃO DO CADASTRO */}
+            <label className="flex cursor-pointer items-start gap-2 py-1">
               <input
                 type="checkbox"
                 checked={acceptedTerms}
                 onChange={(event) =>
                   setAcceptedTerms(event.target.checked)
                 }
-                className="mt-1 h-4 w-4 shrink-0 accent-[#d9904b]"
+                className="mt-0.5 h-3 w-3 shrink-0 accent-[#d9904b]"
               />
 
-              <span className="text-xs leading-6 text-[#b99b79]">
+              <span className="text-[10px] leading-4 text-[#b99b79]">
                 Confirmo que desejo criar uma conta na KURIO.
               </span>
             </label>
 
-            {/* Mensagem de erro */}
+            {/* MENSAGEM DE ERRO */}
             {error && (
               <p
                 role="alert"
-                className="rounded-lg border border-red-500/30 bg-red-500/10 px-4 py-3 text-xs leading-5 text-red-300"
+                className="rounded-sm border border-red-500/30 bg-red-500/10 p-3 text-[11px] leading-5 text-red-300"
               >
                 {error}
               </p>
             )}
 
-            {/* Botão principal */}
+            {/* BOTÃO CRIAR CONTA */}
             <button
               type="submit"
               disabled={isSubmitting}
-              className="flex h-12 w-full items-center justify-center gap-3 rounded-lg bg-[#d9904b] px-5 text-sm font-extrabold uppercase tracking-wide text-[#120b08] transition hover:bg-[#edaa67] disabled:cursor-not-allowed disabled:opacity-60"
+              className="flex h-[44px] w-full items-center justify-center rounded-sm bg-[#d9904b] text-[13px] font-bold text-[#120b08] transition-colors hover:bg-[#e9a869] disabled:cursor-not-allowed disabled:opacity-60"
             >
-              {isSubmitting ? "Criando conta..." : "Criar meu perfil"}
-
-              {!isSubmitting && <ArrowRight size={19} />}
+              {isSubmitting
+                ? "Criando conta..."
+                : "Criar conta"}
             </button>
           </form>
 
-          {/* Separador */}
-          <div className="my-7 flex items-center gap-4">
+          {/* SEPARADOR */}
+          <div className="my-5 flex items-center gap-3">
             <div className="h-px flex-1 bg-[#493022]" />
-            <span className="text-[11px] uppercase text-[#a88b70]">
-              Sua jornada começa aqui
+
+            <span className="whitespace-nowrap text-[11px] text-[#b99b79]">
+              Ou continue com
             </span>
+
             <div className="h-px flex-1 bg-[#493022]" />
           </div>
 
-          {/* Informação de segurança */}
-          <div className="flex items-start gap-3 rounded-lg border border-[#493022] bg-[#170e0a] p-4">
-            <ShieldCheck
-              size={20}
-              className="mt-0.5 shrink-0 text-[#d9904b]"
-            />
+          {/* CADASTRO SOCIAL */}
+          <div className="space-y-3">
 
-            <p className="text-xs leading-6 text-[#b99b79]">
-              Escolha uma senha exclusiva e nunca compartilhe
-              suas credenciais de acesso.
-            </p>
-          </div>
-
-          {/* Link para Login */}
-          <p className="mt-7 text-center text-xs text-[#b99b79] sm:text-sm">
-            Já possui uma conta?{" "}
-            <Link
-              to="/login"
-              className="font-bold text-[#d9904b] underline-offset-4 transition hover:underline"
+            {/* GOOGLE */}
+            <button
+              type="button"
+              disabled
+              title="Integração com Google ainda não disponível"
+              className={socialButtonClass}
             >
-              Entrar
-            </Link>
-          </p>
+              <svg
+                width="18"
+                height="18"
+                viewBox="0 0 48 48"
+                aria-hidden="true"
+              >
+                <path
+                  fill="#EA4335"
+                  d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"
+                />
+                <path
+                  fill="#4285F4"
+                  d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.23 5.48-4.74 7.18l7.73 6C44.44 38.03 46.98 31.88 46.98 24.55z"
+                />
+                <path
+                  fill="#FBBC05"
+                  d="M10.53 28.59a14.4 14.4 0 0 1 0-9.18l-7.98-6.19a24 24 0 0 0 0 21.56z"
+                />
+                <path
+                  fill="#34A853"
+                  d="M24 48c6.48 0 11.93-2.13 15.91-5.8l-7.73-6c-2.15 1.45-4.92 2.3-8.18 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"
+                />
+              </svg>
+
+              Continuar com Google
+            </button>
+
+            {/* FACEBOOK */}
+            <button
+              type="button"
+              disabled
+              title="Integração com Facebook ainda não disponível"
+              className={socialButtonClass}
+            >
+              <svg
+                width="18"
+                height="18"
+                viewBox="0 0 24 24"
+                fill="#1877F2"
+                aria-hidden="true"
+              >
+                <path d="M14 21v-8h3l.5-3H14V8c0-.9.3-1.5 1.7-1.5H18V3.8c-.4-.1-1.5-.3-2.8-.3C12.4 3.5 11 5.2 11 8v2H8v3h3v8z" />
+              </svg>
+
+              Continuar com Facebook
+            </button>
+          </div>
         </div>
 
-        <p className="mt-6 text-center text-[11px] leading-5 text-[#80664e]">
-          KURIO Marketplace — Arte, tecnologia e cultura digital.
-        </p>
-      </div>
-    </main>
+        {/* BARRA INFERIOR LARANJA */}
+        <div
+          aria-hidden="true"
+          className="h-[5px] w-full shrink-0 bg-[#d9904b]"
+        />
+      </section>
+    </div>
   );
 }

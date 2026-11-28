@@ -1,8 +1,12 @@
-
 export type User = {
   id: string;
   name: string;
   email: string;
+  username?: string;
+  ensName?: string;
+  ensExtension?: string;
+  walletNickname?: string;
+  avatar?: string;
 };
 
 const USERS_KEY = "kurio_demo_users_v2";
@@ -23,7 +27,16 @@ function readUsers(): User[] {
         typeof item.id === "string" &&
         typeof item.name === "string" &&
         typeof item.email === "string"
-    ).map(({ id, name, email }) => ({ id, name, email }));
+    ).map((user) => ({
+      id: user.id,
+      name: user.name,
+      email: user.email,
+      username: user.username,
+      ensName: user.ensName,
+      ensExtension: user.ensExtension,
+      walletNickname: user.walletNickname,
+      avatar: user.avatar,
+    }));
   } catch {
     return [];
   }
@@ -62,6 +75,26 @@ export function getCurrentUser(): User | null {
       id: data.id,
       name: data.name,
       email: data.email,
+      username:
+        "username" in data && typeof data.username === "string"
+          ? data.username
+          : undefined,
+      ensName:
+        "ensName" in data && typeof data.ensName === "string"
+          ? data.ensName
+          : undefined,
+      ensExtension:
+        "ensExtension" in data && typeof data.ensExtension === "string"
+          ? data.ensExtension
+          : undefined,
+      walletNickname:
+        "walletNickname" in data && typeof data.walletNickname === "string"
+          ? data.walletNickname
+          : undefined,
+      avatar:
+        "avatar" in data && typeof data.avatar === "string"
+          ? data.avatar
+          : undefined,
     };
   } catch {
     return null;
