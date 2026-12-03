@@ -154,6 +154,60 @@ export function login(email: string, password: string): User {
   return user;
 }
 
+
+export function updateProfile(
+  updates: Partial<Omit<User, "id">>
+): User {
+  const currentUser = getCurrentUser();
+
+  if (!currentUser) {
+    throw new Error("Usuário não autenticado.");
+  }
+
+  const users = readUsers();
+
+  if (!users.some((user) => user.id === currentUser.id)) {
+    throw new Error("Usuário não encontrado.");
+  }
+
+  const updatedUser: User = {
+    ...currentUser,
+    ...updates,
+    id: currentUser.id,
+  };
+
+  updatedUser.name = updatedUser.name.trim();
+  updatedUser.email = updatedUser.email.trim().toLowerCase();
+
+  if (
+    !updatedUser.name ||
+    !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(updatedUser.email)
+  ) {
+    throw new Error("Informe um nome e um e-mail válidos.");
+  }
+
+  if (
+    users.some(
+      (user) =>
+        user.id !== currentUser.id &&
+        user.email === updatedUser.email
+    )
+  ) {
+    throw new Error("Este e-mail já está cadastrado.");
+  }
+
+  saveUsers(
+    users.map((user) =>
+      user.id === currentUser.id ? updatedUser : user
+    )
+  );
+
+  saveSession(updatedUser);
+
+  return updatedUser;
+}
+
+
 export function logout() {
   localStorage.removeItem(SESSION_KEY);
 }
