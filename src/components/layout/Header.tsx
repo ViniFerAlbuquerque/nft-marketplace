@@ -1,167 +1,196 @@
-
-import { useState } from "react";
-import { Link } from "@tanstack/react-router";
+import { Link, useRouterState } from "@tanstack/react-router";
 import {
-  Menu,
   Search,
   ShoppingCart,
   UserRound,
-  X,
+  House,
+  Heart,
+  ScanLine,
 } from "lucide-react";
 
 export default function Header() {
-  const [menuOpen, setMenuOpen] = useState(false);
+  const pathname = useRouterState({
+    select: (state) => state.location.pathname,
+  });
 
-  function closeMenu() {
-    setMenuOpen(false);
-  }
+  const isHome = pathname === "/";
+  const isCart = pathname === "/cart";
+
+  const isProfile =
+    pathname === "/profile" ||
+    pathname === "/wallets" ||
+    pathname === "/login" ||
+    pathname === "/register";
+
+  const hideMobileNav =
+    pathname.startsWith("/nft/") ||
+    pathname.startsWith("/orders/") ||
+    pathname === "/checkout" ||
+    pathname === "/login" ||
+    pathname === "/register";
+
+  const mobileIconClass =
+    "flex h-12 w-12 items-center justify-center " +
+    "transition-colors hover:text-[#d9904b]";
 
   return (
-    <header className="sticky top-0 z-50 border-b border-[#35251c] bg-[#120b08]/95 backdrop-blur-md">
-      <div className="mx-auto flex h-[76px] max-w-[1440px] items-center justify-between gap-5 px-4 sm:px-6 lg:px-10">
-        {/* Logotipo */}
-        <Link
-          to="/"
-          onClick={closeMenu}
-          className="shrink-0 text-2xl font-black tracking-[0.12em] text-[#d9904b] sm:text-3xl"
-        >
-          KURIO
-        </Link>
+    <>
+      {/* HEADER DESKTOP */}
+      <header className="sticky top-0 z-50 hidden border-b border-[#35251c] bg-[#120b08]/95 backdrop-blur-md lg:block">
+        <div className="mx-auto flex h-[76px] max-w-[1440px] items-center justify-between gap-5 px-10">
 
-        {/* Navegação desktop */}
-
-        <nav
-          aria-label="Navegação principal"
-          className="hidden items-center gap-7 lg:flex xl:gap-10"
-        >
+          {/* Logotipo */}
           <Link
             to="/"
-            onClick={closeMenu}
-            activeOptions={{ exact: true }}
-            className="relative inline-flex items-center py-3 text-sm font-medium text-[#d9904b] transition-colors hover:text-[#edaa67] after:absolute after:bottom-0 after:left-0 after:h-[2px] after:w-full after:bg-[#d9904b]"
+            className="shrink-0 text-3xl font-black tracking-[0.12em] text-[#d9904b]"
           >
-            Início
+            KURIO
           </Link>
 
-          <a
-            href="/#marketplace"
-            className="py-3 text-sm font-medium text-[#f4e9d9] transition-colors hover:text-[#d9904b]"
+          {/* Navegação Desktop */}
+          <nav
+            aria-label="Navegação principal"
+            className="flex items-center gap-7 xl:gap-10"
           >
-            Mercado
-          </a>
-
-          <a
-            href="/#featured"
-            className="py-3 text-sm font-medium text-[#f4e9d9] transition-colors hover:text-[#d9904b]"
-          >
-            Criadores
-          </a>
-
-          <a
-            href="/#blog"
-            className="py-3 text-sm font-medium text-[#f4e9d9] transition-colors hover:text-[#d9904b]"
-          >
-            Aprenda
-          </a>
-        </nav>
-
-
-        {/* Ações */}
-        <div className="flex items-center gap-3 sm:gap-5">
-          <a
-            href="/#marketplace"
-            aria-label="Buscar NFTs"
-            className="hidden text-[#f4e9d9] transition-colors hover:text-[#d9904b] sm:inline-flex"
-          >
-            <Search size={20} />
-          </a>
-
-          <Link
-            to="/cart"
-            aria-label="Carrinho"
-            className="inline-flex text-[#f4e9d9] transition-colors hover:text-[#d9904b]"
-          >
-            <ShoppingCart size={21} />
-          </Link>
-
-          <Link
-            to="/login"
-            aria-label="Entrar"
-            className="inline-flex text-[#f4e9d9] transition-colors hover:text-[#d9904b] sm:hidden"
-          >
-            <UserRound size={21} />
-          </Link>
-          <Link
-            to="/login"
-            className="inline-flex min-h-11 items-center justify-center rounded-md border border-[#d9904b] bg-[#d9904b] px-6 py-2 font-mono text-sm font-extrabold uppercase tracking-wide text-[#120b08] transition-colors hover:bg-[#edaa67]"
-          >
-            ENTRAR
-          </Link>
-
-          {/* Menu mobile */}
-          <button
-            type="button"
-            aria-label={menuOpen ? "Fechar menu" : "Abrir menu"}
-            aria-expanded={menuOpen}
-            aria-controls="kurio-mobile-menu"
-            onClick={() => setMenuOpen((previous) => !previous)}
-            className="inline-flex items-center justify-center text-[#f4e9d9] transition-colors hover:text-[#d9904b] lg:hidden"
-          >
-            {menuOpen ? <X size={24} /> : <Menu size={24} />}
-          </button>
-        </div>
-      </div>
-
-      {/* Navegação mobile */}
-      {menuOpen && (
-        <nav
-          id="kurio-mobile-menu"
-          aria-label="Navegação mobile"
-          className="border-t border-[#35251c] bg-[#1b110d] px-5 py-5 lg:hidden"
-        >
-          <div className="mx-auto flex max-w-[1440px] flex-col gap-5">
             <Link
               to="/"
-              onClick={closeMenu}
-              className="text-sm font-medium text-[#f4e9d9] hover:text-[#d9904b]"
+              activeOptions={{ exact: true }}
+              className="relative inline-flex items-center py-3 text-sm font-medium text-[#d9904b] transition-colors hover:text-[#edaa67] after:absolute after:bottom-0 after:left-0 after:h-[2px] after:w-full after:bg-[#d9904b]"
             >
               Início
             </Link>
 
             <a
               href="/#marketplace"
-              onClick={closeMenu}
-              className="text-sm font-medium text-[#f4e9d9] hover:text-[#d9904b]"
+              className="py-3 text-sm font-medium text-[#f4e9d9] transition-colors hover:text-[#d9904b]"
             >
               Mercado
             </a>
 
             <a
               href="/#featured"
-              onClick={closeMenu}
-              className="text-sm font-medium text-[#f4e9d9] hover:text-[#d9904b]"
+              className="py-3 text-sm font-medium text-[#f4e9d9] transition-colors hover:text-[#d9904b]"
             >
-              Destaques
+              Criadores
             </a>
 
             <a
-              href="/#newsletter"
-              onClick={closeMenu}
-              className="text-sm font-medium text-[#f4e9d9] hover:text-[#d9904b]"
+              href="/#blog"
+              className="py-3 text-sm font-medium text-[#f4e9d9] transition-colors hover:text-[#d9904b]"
             >
-              Comunidade
+              Aprenda
+            </a>
+          </nav>
+
+          {/* Ações Desktop */}
+          <div className="flex items-center gap-5">
+            <a
+              href="/#marketplace"
+              aria-label="Buscar NFTs"
+              className="inline-flex text-[#f4e9d9] transition-colors hover:text-[#d9904b]"
+            >
+              <Search size={20} />
             </a>
 
             <Link
-              to="/login"
-              onClick={closeMenu}
-              className="text-sm font-medium text-[#d9904b] hover:text-[#e9a869]"
+              to="/cart"
+              aria-label="Carrinho"
+              className="inline-flex text-[#f4e9d9] transition-colors hover:text-[#d9904b]"
             >
-              Entrar
+              <ShoppingCart size={21} />
+            </Link>
+
+            <Link
+              to="/login"
+              className="inline-flex min-h-11 items-center justify-center rounded-md border border-[#d9904b] bg-[#d9904b] px-6 py-2 font-mono text-sm font-extrabold uppercase tracking-wide text-[#120b08] transition-colors hover:bg-[#edaa67]"
+            >
+              ENTRAR
             </Link>
           </div>
-        </nav>
+        </div>
+      </header>
+
+      {/* NAVEGAÇÃO INFERIOR MOBILE */}
+      {!hideMobileNav && (
+        <>
+          <nav
+            aria-label="Navegação mobile"
+            className="fixed inset-x-0 bottom-0 z-50 rounded-t-[32px] bg-[#241612] px-4 pb-[env(safe-area-inset-bottom)] lg:hidden"
+          >
+            <div className="relative mx-auto grid h-[88px] max-w-[480px] grid-cols-5 items-center justify-items-center">
+
+              {/* Início */}
+              <Link
+                to="/"
+                aria-label="Início"
+                className={`${mobileIconClass} ${
+                  isHome
+                    ? "text-[#d9904b]"
+                    : "text-[#b99b79]"
+                }`}
+              >
+                <House
+                  size={22}
+                  fill={isHome ? "currentColor" : "none"}
+                />
+              </Link>
+
+              {/* Favoritos */}
+              <button
+                type="button"
+                disabled
+                aria-label="Favoritos indisponíveis"
+                title="Disponível em uma próxima versão"
+                className={`${mobileIconClass} text-[#b99b79]`}
+              >
+                <Heart size={22} fill="currentColor" />
+              </button>
+
+              {/* Botão central */}
+              <Link
+                to="/"
+                hash="marketplace"
+                aria-label="Explorar marketplace"
+                className="relative -top-9 flex h-[64px] w-[64px] items-center justify-center rounded-full bg-[#d9904b] text-[#f4e9d9] ring-[8px] ring-[#140d0a] transition-colors hover:bg-[#edaa67]"
+              >
+                <ScanLine size={28} strokeWidth={1.5} />
+              </Link>
+
+              {/* Carrinho */}
+              <Link
+                to="/cart"
+                aria-label="Carrinho"
+                className={`${mobileIconClass} ${
+                  isCart
+                    ? "text-[#d9904b]"
+                    : "text-[#b99b79]"
+                }`}
+              >
+                <ShoppingCart size={22} />
+              </Link>
+
+              {/* Perfil */}
+              <Link
+                to="/profile"
+                aria-label="Meu perfil"
+                className={`${mobileIconClass} ${
+                  isProfile
+                    ? "text-[#d9904b]"
+                    : "text-[#b99b79]"
+                }`}
+              >
+                <UserRound size={22} />
+              </Link>
+            </div>
+          </nav>
+
+          {/* Reserva de espaço para a barra inferior */}
+          {/* <div
+            aria-hidden="true"
+            className="h-[120px] lg:hidden"
+          /> */}
+        </>
       )}
-    </header>
+    </>
   );
 }

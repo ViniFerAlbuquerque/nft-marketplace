@@ -1,6 +1,7 @@
 ﻿
 import { useState } from "react";
-import { Link, useParams } from "@tanstack/react-router";
+import { Link, useParams, useNavigate } from "@tanstack/react-router";
+import Decimal from "decimal.js";
 import {
   ChevronLeft,
   ChevronRight,
@@ -9,6 +10,7 @@ import {
   Plus,
   Share2,
   Star,
+  ShoppingCart,
 } from "lucide-react";
 
 import { nfts } from "../mocks/fixtures/nfts";
@@ -16,6 +18,7 @@ import { addToCart } from "../features/cart/cartStore";
 import Footer from "../components/layout/Footer";
 
 export default function NFTDetails() {
+  const navigate = useNavigate();
   const { nftId } = useParams({ from: "/nft/$nftId" });
   const nft = nfts.find((item) => item.id === nftId);
 
@@ -58,6 +61,13 @@ export default function NFTDetails() {
     setAdded(true);
   }
 
+  function handleBuyNow() {
+    if (!nft) return;
+
+    addToCart(nft, quantity);
+    void navigate({ to: "/cart" });
+  }
+
   async function handleShare() {
     if (!navigator.clipboard) {
       setShareMessage("Copie o endereço desta página no navegador.");
@@ -74,7 +84,217 @@ export default function NFTDetails() {
 
   return (
     <main className="min-h-screen bg-[#120b08] font-mono text-[#f4e9d9]">
-      <div className="mx-auto max-w-[1200px] px-4 pb-12 pt-8 sm:px-6 lg:px-0">
+      {/* MOBILE - DETALHES DO NFT                  */}
+      <section className="flex min-h-dvh flex-col bg-[#241612] lg:hidden">
+
+        {/* Navegação superior */}
+        <div className="flex items-center justify-between px-7 pb-2 pt-5">
+
+          <Link
+            to="/"
+            aria-label="Voltar ao marketplace"
+            className="flex h-9 w-9 items-center justify-center rounded-full bg-[#302018] text-[#b99b79]"
+          >
+            <ChevronLeft size={19} strokeWidth={1.5} />
+          </Link>
+
+          <button
+            type="button"
+            onClick={() => setFavorite((value) => !value)}
+            aria-label={favorite ? "Remover favorito" : "Favoritar NFT"}
+            aria-pressed={favorite}
+            className="flex h-9 w-9 items-center justify-center rounded-full bg-[#302018] text-[#d9904b]"
+          >
+            <Heart
+              size={18}
+              strokeWidth={1.5}
+              fill={favorite ? "currentColor" : "none"}
+            />
+          </button>
+
+        </div>
+
+        {/* Imagem principal */}
+        <div className="px-7">
+          <div className="overflow-hidden rounded-t-[24px]">
+            <img
+              src={nft.image}
+              alt={nft.name}
+              className="aspect-[1.1] w-full object-cover object-top"
+            />
+          </div>
+        </div>
+
+        {/* Informações do NFT */}
+        <div className="relative -mt-1 rounded-t-[24px] bg-[#241612] px-6 pb-5 pt-7">
+
+          {/* Nome e avaliação */}
+          <div className="flex items-center justify-between gap-2">
+
+            <h1 className="text-[19px] font-bold leading-tight">
+              {nft.name}
+            </h1>
+
+            <span
+              title="Avaliação ilustrativa do protótipo"
+              className="inline-flex shrink-0 items-center gap-1 rounded-full border border-[#805337] px-2 py-1 text-[11px] text-[#d9b48b]"
+            >
+              <Star
+                size={12}
+                fill="#d9904b"
+                className="text-[#d9904b]"
+              />
+              4.8(19)
+            </span>
+
+          </div>
+
+          {/* Descrição */}
+          <p className="mt-3 text-[13px] leading-[1.8] text-[#b99b79]">
+            Um colecionável digital 1/50 finalizado à mão da
+            coleção Kurio Editions. Ethereum como rede de
+            referência do protótipo.
+          </p>
+
+          {/* Edições */}
+          <div className="mt-3">
+
+            <h2 className="mb-2 text-[13px] font-medium">
+              Edição:
+            </h2>
+
+            <div className="flex flex-wrap items-center gap-2">
+
+              {["1/10", "1/20", "1/50", "ABERTA"].map(
+                (edition) => (
+                  <span
+                    key={edition}
+                    className={`rounded-full border px-2.5 py-1 text-[12px] ${edition === "1/50"
+                        ? "border-[#d9904b] text-[#d9904b]"
+                        : "border-transparent text-[#b99b79]"
+                      }`}
+                  >
+                    {edition}
+                  </span>
+                )
+              )}
+
+            </div>
+          </div>
+
+          {/* Metadados */}
+          <div className="mt-3 space-y-2 text-[13px] leading-relaxed text-[#b99b79]">
+
+            <p>
+              ID do token: #{nft.id.padStart(4, "0")}
+            </p>
+
+            <p>
+              Coleção: {nft.collection}
+            </p>
+
+            <p>
+              Criador: {nft.creator}
+            </p>
+
+          </div>
+
+        </div>
+
+        {/* Área inferior de compra */}
+        <div className="mt-auto rounded-t-[24px] bg-[#291a13] px-6 pb-8 pt-5">
+
+          {/* Quantidade e preço */}
+          <div className="mb-5 flex items-center justify-between">
+
+            <div className="flex items-center gap-3">
+
+              <span className="text-[13px] text-[#b99b79]">
+                Qtd.
+              </span>
+
+              <button
+                type="button"
+                aria-label="Diminuir quantidade"
+                disabled={quantity <= 1}
+                onClick={() => {
+                  setQuantity((value) => Math.max(1, value - 1));
+                  setAdded(false);
+                }}
+                className="flex h-7 w-5 items-center justify-center rounded-full bg-[#d9904b] text-[#140d0a] disabled:opacity-50"
+              >
+                <Minus size={13} />
+              </button>
+
+              <span className="min-w-3 text-center text-[15px] font-bold">
+                {quantity}
+              </span>
+
+              <button
+                type="button"
+                aria-label="Aumentar quantidade"
+                disabled={quantity >= 99}
+                onClick={() => {
+                  setQuantity((value) => Math.min(99, value + 1));
+                  setAdded(false);
+                }}
+                className="flex h-7 w-5 items-center justify-center rounded-full bg-[#d9904b] text-[#140d0a] disabled:opacity-50"
+              >
+                <Plus size={13} />
+              </button>
+
+            </div>
+
+            {/* Total calculado */}
+            <p className="text-[19px] font-bold text-[#d9904b]">
+              {new Decimal(nft.price).times(quantity).toFixed(2)} ETH
+            </p>
+
+          </div>
+
+          {/* Botões de compra */}
+          <div className="flex items-center gap-3">
+
+            <button
+              type="button"
+              onClick={handleBuyNow}
+              className="flex h-[60px] w-full max-w-[200px] items-center justify-center rounded-full bg-gradient-to-r from-[#d9904b] to-[#b77b45] text-[15px] font-bold text-[#140d0a] transition-colors hover:brightness-110"
+            >
+              Comprar NFT
+            </button>
+
+            <button
+              type="button"
+              onClick={handleAddToCart}
+              aria-label="Adicionar NFT ao carrinho"
+              className="flex h-[60px] w-[60px] shrink-0 items-center justify-center rounded-full border border-[#493022] bg-[#302018] text-[#b99b79] hover:text-[#d9904b]"
+            >
+              <ShoppingCart size={21} />
+            </button>
+
+          </div>
+
+          {/* Confirmação de adição */}
+          {added && (
+            <div
+              role="status"
+              className="mt-4 text-[12px] text-[#d9904b]"
+            >
+              NFT adicionado ao carrinho.{" "}
+
+              <Link to="/cart" className="underline">
+                Ver carrinho
+              </Link>
+            </div>
+          )}
+
+        </div>
+
+      </section>
+
+      {/* FIM DA VERSÃO MOBILE */}
+
+      <div className="mx-auto hidden max-w-[1200px] px-4 pb-12 pt-8 sm:px-6 lg:block lg:px-0">
         {/* TOPO: GALERIA E INFORMAÇÕES */}
         <section className="grid gap-8 lg:grid-cols-[1fr_1fr]">
           <div>
@@ -185,8 +405,8 @@ export default function NFTDetails() {
                   <span
                     key={edition}
                     className={`rounded-full border px-2 py-1 text-[10px] ${edition === "1/50"
-                        ? "border-[#d9904b] bg-[#3b2517] text-[#d9904b]"
-                        : "border-[#805337] text-[#d9b48b]"
+                      ? "border-[#d9904b] bg-[#3b2517] text-[#d9904b]"
+                      : "border-[#805337] text-[#d9b48b]"
                       }`}
                   >
                     {edition}
@@ -459,7 +679,9 @@ export default function NFTDetails() {
         </section>
       </div>
 
-      <Footer />
+      <div className="hidden lg:block">
+        <Footer />
+      </div>
     </main>
   );
 }

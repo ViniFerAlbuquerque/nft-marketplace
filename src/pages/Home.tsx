@@ -210,16 +210,16 @@ export default function Home() {
   const visibleNFTs = filteredNFTs.slice((currentPage - 1) * pageSize, currentPage * pageSize);
 
   return (
-    <main className="min-h-screen bg-[#120b08] font-mono text-[#f4e9d9]">
+    <main className="min-h-screen bg-[#140d0a] lg:bg-[#120b08] font-mono text-[#f4e9d9]">
       <style>{`
         .price-range { pointer-events: none; }
         .price-range::-webkit-slider-thumb { pointer-events: auto; appearance: none; width: 15px; height: 15px; border-radius: 50%; background: #d9904b; border: 2px solid #f4c38c; cursor: ew-resize; }
         .price-range::-moz-range-thumb { pointer-events: auto; width: 12px; height: 12px; border-radius: 50%; background: #d9904b; border: 2px solid #f4c38c; cursor: ew-resize; }
       `}</style>
-      <div className="mx-auto max-w-[1440px] px-4 pb-16 pt-6 sm:px-6 lg:px-10">
+      <div className="mx-auto max-w-[1440px] px-6 pb-32 pt-10 lg:px-10 lg:pb-16 lg:pt-6">
 
         {/* BUSCA MOBILE */}
-        <div className="mb-6 flex gap-3 lg:hidden">
+        <div className="mb-4 flex gap-2 lg:hidden">
           <div className="relative min-w-0 flex-1">
             <Search
               size={20}
@@ -234,7 +234,7 @@ export default function Home() {
               onChange={(event) =>
                 handleSearch(event.target.value)
               }
-              className="h-14 w-full rounded-xl border border-[#38251a] bg-[#261813] pl-12 pr-3 text-sm text-[#f4e9d9] placeholder:text-[#b99b79] focus:border-[#d9904b] focus:outline-none"
+              className="h-[46px] w-full rounded-xl border border-[#38251a] bg-[#261813] pl-12 pr-3 text-sm text-[#f4e9d9] placeholder:text-[#b99b79] focus:border-[#d9904b] focus:outline-none"
             />
           </div>
 
@@ -245,23 +245,23 @@ export default function Home() {
             onClick={() =>
               setMobileFiltersOpen((previous) => !previous)
             }
-            className="flex h-14 w-14 shrink-0 items-center justify-center rounded-xl bg-[#d9904b] text-[#120b08]"
+            className="flex h-[46px] w-[46px] shrink-0 items-center justify-center rounded-xl bg-[#d9904b] text-[#120b08]"
           >
             <SlidersHorizontal size={23} />
           </button>
         </div>
 
         {/* HERO */}
-        <section className="relative mb-12 overflow-hidden rounded-[28px] bg-gradient-to-br from-[#69452d] via-[#3b261b] to-[#21140f] px-5 py-7 sm:px-10 lg:mb-16 lg:rounded-none lg:bg-none lg:px-8 lg:py-10">
+        <section className="relative mb-4 overflow-hidden rounded-[28px] bg-gradient-to-br from-[#69452d] via-[#3b261b] to-[#21140f] px-4 pb-3 pt-3 lg:mb-16 lg:rounded-none lg:bg-none lg:px-8 lg:py-10">
           <div className="pointer-events-none absolute -left-16 top-0 h-64 w-64 rounded-full border-[55px] border-[#d9904b]/10 lg:hidden" />
 
-          <div className="relative grid items-center gap-8 md:grid-cols-2 lg:min-h-[480px]">
+          <div className="relative grid grid-cols-[minmax(0,1.35fr)_minmax(0,1fr)] items-start gap-2 lg:grid-cols-2 lg:items-center lg:gap-8 lg:min-h-[480px]">
             <div className="relative z-10">
-              <p className="mb-4 text-sm tracking-wide text-[#f4e9d9]">
+              <p className="mb-1 text-[10px] tracking-wide lg:mb-4 lg:text-sm text-[#f4e9d9]">
                 Bem-vindo à Kurio
               </p>
 
-              <h1 className="max-w-xl text-3xl font-extrabold uppercase leading-tight tracking-wide text-white sm:text-4xl lg:text-5xl">
+              <h1 className="max-w-xl text-[18px] font-extrabold uppercase leading-snug tracking-wide text-white lg:text-5xl">
                 <span className="lg:hidden">
                   Seja dono da cultura digital
                 </span>
@@ -271,7 +271,8 @@ export default function Home() {
                 </span>
               </h1>
 
-              <p className="mt-5 max-w-md text-sm leading-7 text-[#d4b99c]">
+              <p className="mt-2 text-[11px] leading-[17px] text-[#d4b99c] lg:hidden">Descubra NFTs selecionados de criadores do mundo todo.</p>
+              <p className="mt-5 hidden max-w-md text-sm leading-7 text-[#d4b99c] lg:block">
                 Descubra NFTs selecionados de criadores emergentes e consagrados.
                 Colecione arte digital rara, apoie artistas e tenha uma parte da
                 cultura da internet.
@@ -279,9 +280,9 @@ export default function Home() {
 
               <a
                 href="#marketplace"
-                className="mt-7 inline-flex min-h-12 items-center justify-center gap-3 rounded-md bg-[#d9904b] px-7 py-3 font-mono text-sm font-extrabold uppercase tracking-wide text-[#120b08] transition hover:bg-[#edaa67]"
+                className="mt-1 inline-flex items-center gap-2 font-mono text-[11px] font-extrabold uppercase text-[#d9904b] lg:mt-7 lg:min-h-12 lg:justify-center lg:gap-3 lg:rounded-md lg:bg-[#d9904b] lg:px-7 lg:py-3 lg:text-sm lg:tracking-wide lg:text-[#120b08] lg:hover:bg-[#edaa67]"
               >
-                Explorar
+                Explorar <span className="lg:hidden">→</span>
               </a>
             </div>
 
@@ -289,13 +290,13 @@ export default function Home() {
               <img
                 src={featuredNFT.image}
                 alt={featuredNFT.name}
-                className="block h-[320px] w-full rounded-[24px] object-cover sm:h-[400px] lg:h-[470px]"
+                className="block aspect-square w-full rounded-[16px] object-cover lg:aspect-auto lg:h-[470px] lg:rounded-[24px]"
               />
 
               <img
                 src={secondaryNFT.image}
                 alt={secondaryNFT.name}
-                className="absolute -bottom-3 -left-3 h-24 w-24 rounded-2xl border-4 border-[#3b261b] object-cover md:hidden"
+                className="absolute -bottom-2 left-2 h-14 w-14 rounded-xl border-2 border-[#3b261b] object-cover lg:hidden"
               />
             </div>
           </div>
@@ -303,16 +304,16 @@ export default function Home() {
             {[0, 1, 2].map((dot) => (
               <span
                 key={dot}
-                className={`h-2.5 w-2.5 rounded-full ${dot === 0 ? "bg-[#d9904b]" : "bg-[#72513b]"
+                className={`h-1.5 w-1.5 rounded-full lg:h-2.5 lg:w-2.5 ${dot === 0 ? "bg-[#d9904b]" : "bg-[#72513b]"
                   }`}
               />
             ))}
           </div> */}
-          <div className="relative -mt-3 flex justify-center gap-3 lg:-mt-10 lg:justify-center">
+          <div className="relative mt-3 flex justify-center gap-1.5 lg:gap-3 lg:-mt-10 lg:justify-center">
             {[0, 1, 2].map((dot) => (
               <span
                 key={dot}
-                className={`h-2.5 w-2.5 rounded-full ${dot === 0 ? "bg-[#d9904b]" : "bg-[#72513b]"
+                className={`h-1.5 w-1.5 rounded-full lg:h-2.5 lg:w-2.5 ${dot === 0 ? "bg-[#d9904b]" : "bg-[#72513b]"
                   }`}
               />
             ))}
@@ -387,6 +388,16 @@ export default function Home() {
                   </div>
                 </div>
 
+                <div className="mt-6 lg:hidden">
+                  <label className="block text-xs text-[#b99b79]">Ordenar por:
+                    <select value={sort} onChange={(event) => handleSort(event.target.value as SortOption)} className="mt-2 block w-full rounded border border-[#493022] bg-[#140d0a] p-2 text-xs">
+                      <option value="default">Listados recentemente</option>
+                      <option value="price-asc">Menor preço</option>
+                      <option value="price-desc">Maior preço</option>
+                      <option value="name-asc">Nome A–Z</option>
+                    </select>
+                  </label>
+                </div>
                 <div className="mt-8 border-t border-[#493022] pt-6">
                   <h3 className="mb-4 text-sm font-bold text-[#f4e9d9]">Rede</h3>
                   <div className="space-y-3" aria-label="Redes exibidas como referência visual; filtro indisponível">
@@ -415,7 +426,7 @@ export default function Home() {
               </div>
 
               {/* NFT em destaque — segue a coluna lateral do Figma */}
-              <div id="featured" className="mt-5 overflow-hidden bg-[#21150f] pb-4">
+              <div id="featured" className="mt-5 hidden overflow-hidden bg-[#21150f] pb-4 lg:block">
                 <div className="px-4 py-4 text-left font-mono">
                   <h3 className="text-[19px] font-bold uppercase tracking-wide text-[#d9904b]">
                     NFT EM DESTAQUE
@@ -441,8 +452,8 @@ export default function Home() {
 
             {/* PRODUCT GRID */}
             <div className="min-w-0">
-              <div className="relative mb-7 flex flex-col gap-4 border-b border-[#493022] pb-0 xl:flex-row xl:items-end xl:justify-between">
-                <div role="group" aria-label="Categorias do marketplace" className="flex items-center gap-5 overflow-x-auto">
+              <div className="relative mb-3 flex flex-col gap-4 lg:mb-7 border-b border-[#493022] pb-0 xl:flex-row xl:items-end xl:justify-between">
+                <div role="group" aria-label="Categorias do marketplace" className="flex items-center gap-3 overflow-x-auto lg:gap-5">
                   {([
                     ["all", "Todos os NFTs"],
                     ["new", "Novos lançamentos"],
@@ -453,7 +464,7 @@ export default function Home() {
                       type="button"
                       onClick={() => { setActiveTab(value); setPage(1); }}
                       aria-pressed={activeTab === value}
-                      className={`shrink-0 border-b-2 pb-3 text-xs transition-colors sm:text-sm ${activeTab === value
+                      className={`shrink-0 border-b-2 pb-1 text-[11px] transition-colors lg:pb-3 lg:text-sm ${activeTab === value
                         ? "border-[#d9904b] font-bold text-[#d9904b]"
                         : "border-transparent text-[#f4e9d9] hover:text-[#d9904b]"
                         }`}
@@ -462,7 +473,7 @@ export default function Home() {
                     </button>
                   ))}
                 </div>
-                <label className="flex shrink-0 items-center gap-2 text-xs text-[#b99b79]">
+                <label className="hidden shrink-0 items-center gap-2 text-xs text-[#b99b79] lg:flex">
                   Ordenar por:
                   <select
                     aria-label="Ordenar NFTs"
@@ -478,7 +489,7 @@ export default function Home() {
                 </label>
               </div>
 
-              <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
+              <div className="mb-5 hidden flex-wrap items-center justify-between gap-3 lg:flex">
                 <p aria-live="polite" className="text-xs text-[#b99b79]">
                   {filteredNFTs.length} NFTs encontrados
                 </p>
@@ -486,8 +497,12 @@ export default function Home() {
 
               {filteredNFTs.length > 0 ? (
                 <>
-                  <div className="grid grid-cols-2 gap-x-4 gap-y-8 sm:gap-x-5 lg:grid-cols-3 lg:gap-x-6 lg:gap-y-10">
-                    {visibleNFTs.map((nft) => <NFTCard key={nft.id} nft={nft} />)}
+                  <div className="grid grid-cols-2 items-start gap-x-3 gap-y-4 pb-8 lg:grid-cols-3 lg:gap-x-6 lg:gap-y-10 lg:pb-0">
+                    {visibleNFTs.map((nft, index) => (
+                      <div key={nft.id} className={`min-w-0 ${index % 2 === 1 ? "translate-y-8 lg:translate-y-0" : ""}`}>
+                        <NFTCard nft={nft} />
+                      </div>
+                    ))}
                   </div>
                   {filteredNFTs.length > 0 && (
                     <nav aria-label="Paginação de NFTs" className="mt-10 flex items-center justify-center gap-2 border-t border-[#493022] pt-6">
@@ -538,7 +553,7 @@ export default function Home() {
         <section
           id="promos"
           aria-label="Destaques do marketplace"
-          className="mt-16 grid gap-5 md:grid-cols-2"
+          className="mt-16 hidden gap-5 lg:grid lg:grid-cols-2"
         >
           {[
             {
@@ -590,7 +605,7 @@ export default function Home() {
 
 
         {/* DIÁRIO DA CUNHAGEM */}
-        <section id="blog" className="mt-16 scroll-mt-24">
+        <section id="blog" className="mt-16 hidden scroll-mt-24 lg:block">
           <div className="mb-7 text-center">
             <h2 className="text-2xl font-extrabold tracking-wide text-[#f4e9d9] sm:text-3xl">
               Diário da Cunhagem
@@ -676,7 +691,7 @@ export default function Home() {
         </section>
 
       </div>
-      <Footer />
+      <div className="hidden lg:block"><Footer /></div>
     </main>
   );
 }
