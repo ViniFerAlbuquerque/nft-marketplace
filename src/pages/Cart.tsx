@@ -1,5 +1,5 @@
 ﻿import { Link } from "@tanstack/react-router";
-import { Trash2, Minus, Plus } from "lucide-react";
+import { Trash2, Minus, Plus, ChevronLeft } from "lucide-react";
 import Decimal from "decimal.js";
 
 import {
@@ -37,8 +37,213 @@ export default function Cart() {
     )
     : [];
 
+  // return (
+  //   <main className="min-h-screen bg-[#120b08] font-mono text-[#f4e9d9]">
   return (
-    <main className="min-h-screen bg-[#120b08] font-mono text-[#f4e9d9]">
+  <>
+    {/* ================= MOBILE ================= */}
+
+    <main className="flex min-h-dvh flex-col bg-[#140d0a] font-mono text-[#f4e9d9] md:hidden">
+
+      {/* CABEÇALHO MOBILE */}
+      <header className="relative flex items-center justify-center px-6 pb-5 pt-8">
+        <Link
+          to="/"
+          aria-label="Voltar ao início"
+          className="absolute left-6 flex h-9 w-9 items-center justify-center rounded-full bg-[#2b1c14] text-[#b99b79]"
+        >
+          <ChevronLeft size={19} />
+        </Link>
+
+        <h1 className="text-[19px] font-bold tracking-wide">
+          Carrinho de NFTs
+        </h1>
+      </header>
+
+      {/* PRODUTOS MOBILE */}
+      <section
+        aria-label="NFTs no carrinho"
+        className="flex-1 space-y-4 px-6 pb-2"
+      >
+        {items.length === 0 ? (
+          <div className="py-16 text-center">
+            <p className="text-sm text-[#b99b79]">
+              Seu carrinho está vazio.
+            </p>
+
+            <Link
+              to="/"
+              className="mt-6 inline-flex rounded-full bg-[#d9904b] px-6 py-3 text-xs font-bold text-[#140d0a]"
+            >
+              Explorar NFTs
+            </Link>
+          </div>
+        ) : (
+          items.map(({ nft, quantity }) => (
+            <article
+              key={nft.id}
+              className="relative flex min-h-[102px] items-center gap-2 overflow-hidden rounded-[14px] bg-gradient-to-r from-[#261813] to-[#21150f]"
+            >
+              {/* IMAGEM */}
+              <Link
+                to="/nft/$nftId"
+                params={{ nftId: nft.id }}
+                className="shrink-0"
+              >
+                <img
+                  src={nft.image}
+                  alt={nft.name}
+                  className="h-[102px] w-[102px] rounded-l-[14px] object-cover"
+                />
+              </Link>
+
+              {/* INFORMAÇÕES */}
+              <div className="min-w-0 flex-1 py-2">
+                <Link
+                  to="/nft/$nftId"
+                  params={{ nftId: nft.id }}
+                >
+                  <h2 className="truncate text-[12px] font-bold">
+                    {nft.name}
+                  </h2>
+                </Link>
+
+                <p className="mt-1 truncate text-[10px] text-[#b99b79]">
+                  {nft.collection}
+                </p>
+
+                <p className="mt-3 whitespace-nowrap text-[17px] font-bold tracking-wide text-[#d9904b]">
+                  {new Decimal(nft.price)
+                    .times(quantity)
+                    .toFixed(2)} ETH
+                </p>
+              </div>
+
+              {/* QUANTIDADE */}
+              <div className="flex shrink-0 items-center gap-1 pr-3">
+                <button
+                  type="button"
+                  onClick={() =>
+                    updateCartQuantity(nft.id, quantity - 1)
+                  }
+                  disabled={quantity <= 1}
+                  aria-label={`Diminuir quantidade de ${nft.name}`}
+                  className="flex h-6 w-6 items-center justify-center rounded-full bg-[#322117] text-[#e5c6a2] disabled:opacity-40"
+                >
+                  <Minus size={12} />
+                </button>
+
+                <span className="min-w-4 text-center text-[12px]">
+                  {quantity}
+                </span>
+
+                <button
+                  type="button"
+                  onClick={() =>
+                    updateCartQuantity(nft.id, quantity + 1)
+                  }
+                  disabled={quantity >= 99}
+                  aria-label={`Aumentar quantidade de ${nft.name}`}
+                  className="flex h-6 w-6 items-center justify-center rounded-full bg-[#322117] text-[#e5c6a2] disabled:opacity-40"
+                >
+                  <Plus size={12} />
+                </button>
+              </div>
+
+              {/* REMOVER NFT */}
+              <button
+                type="button"
+                onClick={() => removeFromCart(nft.id)}
+                aria-label={`Remover ${nft.name}`}
+                className="absolute right-3 top-2 text-[#b99b79] hover:text-red-400"
+              >
+                <Trash2 size={12} />
+              </button>
+            </article>
+          ))
+        )}
+      </section>
+
+      {/* RESUMO MOBILE */}
+      <section className="mt-1 rounded-t-[28px] bg-gradient-to-br from-[#261813] to-[#21150f] px-6 pb-9 pt-5">
+
+        {/* CUPOM */}
+        <div className="flex items-center rounded-full border border-[#493022] bg-[#21150f]">
+          <input
+            type="text"
+            disabled
+            aria-label="Código promocional"
+            placeholder="Digite o código promocional..."
+            className="h-[48px] min-w-0 flex-1 bg-transparent px-4 text-[10px] outline-none placeholder:text-[#957a61]"
+          />
+
+          <button
+            type="button"
+            disabled
+            title="Cupons ainda não disponíveis"
+            className="h-[48px] shrink-0 rounded-full bg-gradient-to-r from-[#d9904b] to-[#b87a42] px-5 text-[12px] font-bold text-[#f4e9d9] opacity-70"
+          >
+            Aplicar
+          </button>
+        </div>
+
+        {/* VALORES */}
+        <div className="mt-4 space-y-3 text-[13px]">
+
+          <div className="flex justify-between gap-2">
+            <span>Subtotal</span>
+            <span>{subtotal.toFixed(2)} ETH</span>
+          </div>
+
+          <div className="flex justify-between gap-2">
+            <span>Desconto do lançamento</span>
+            <span>(-) 0.00</span>
+          </div>
+
+          <div className="flex justify-between gap-2">
+            <span>Taxa de rede</span>
+
+            <div className="text-right">
+              <p className="text-[#b99b79]">
+                No checkout
+              </p>
+              <p className="mt-1 text-[10px] text-[#957a61]">
+                Taxa estimada
+              </p>
+            </div>
+          </div>
+
+          <div className="flex items-center justify-between pt-1 text-[16px] font-bold">
+            <span>Total</span>
+            <span className="text-[#d9904b]">
+              {subtotal.toFixed(2)} ETH
+            </span>
+          </div>
+        </div>
+
+        {/* FINALIZAR COMPRA */}
+        {items.length > 0 ? (
+          <Link
+            to="/checkout"
+            className="mt-6 flex h-[60px] w-full items-center justify-center rounded-full bg-gradient-to-r from-[#d9904b] to-[#b87a42] text-[14px] font-bold text-[#140d0a]"
+          >
+            Conectar e finalizar
+          </Link>
+        ) : (
+          <button
+            type="button"
+            disabled
+            className="mt-6 h-[60px] w-full rounded-full bg-[#d9904b]/40 text-[14px] font-bold text-[#140d0a]"
+          >
+            Conectar e finalizar
+          </button>
+        )}
+      </section>
+    </main>
+
+    {/* ================= DESKTOP ================= */}
+
+    <main className="hidden min-h-screen bg-[#120b08] font-mono text-[#f4e9d9] md:block">
       <div className="mx-auto max-w-[1200px] px-4 pb-16 pt-10 sm:px-6 lg:px-0">
         {/* CAMINHO */}
         <nav className="mb-5 flex items-center gap-2 text-[12px]">
@@ -315,5 +520,6 @@ export default function Cart() {
 
       <Footer />
     </main>
+      </>
   );
 }
