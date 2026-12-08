@@ -22,13 +22,14 @@ export default function Header() {
     pathname === "/login" ||
     pathname === "/register";
 
-  const hideMobileNav =
-    pathname.startsWith("/nft/") ||
-    pathname.startsWith("/orders/") ||
-    pathname === "/checkout" ||
-    pathname === "/login" ||
-    pathname === "/register";
-
+const hideMobileNav =
+  pathname.startsWith("/nft/") ||
+  pathname.startsWith("/orders/") ||
+  pathname === "/cart" ||
+  pathname === "/checkout" ||
+  pathname === "/login" ||
+  pathname === "/register";
+    
   const mobileIconClass =
     "flex h-12 w-12 items-center justify-center " +
     "transition-colors hover:text-[#d9904b]";
