@@ -4,11 +4,42 @@ import { Link, useNavigate } from "@tanstack/react-router";
 import { useMutation } from "@tanstack/react-query";
 import Decimal from "decimal.js";
 import axios from "axios";
-import { Wallet } from "lucide-react";
+import {
+  Wallet,
+  ChevronLeft,
+  MoreVertical,
+} from "lucide-react";
+
+import { getCurrentUser } from "../features/auth/authService";
 
 import { useCart, clearCart } from "../features/cart/cartStore";
 import { submitOrder } from "../services/orders";
 import Footer from "../components/layout/Footer";
+
+type CheckoutWallet = {
+  id: string;
+  name: string;
+  address: string;
+  network?: string;
+};
+
+function readCheckoutWallets(): CheckoutWallet[] {
+  try {
+    const user = getCurrentUser();
+
+    if (!user) return [];
+
+    const raw = localStorage.getItem(
+      `kurio_wallets_${user.id}`
+    );
+
+    const data = raw ? JSON.parse(raw) : [];
+
+    return Array.isArray(data) ? data : [];
+  } catch {
+    return [];
+  }
+} 
 
 export default function Checkout() {
   const items = useCart();
@@ -16,6 +47,12 @@ export default function Checkout() {
 
   const [wallet, setWallet] = useState("metamask");
   const [error, setError] = useState("");
+
+  const [savedWallets] = useState(readCheckoutWallets);
+
+const [selectedWalletId, setSelectedWalletId] = useState(
+  () => savedWallets[0]?.id ?? ""
+);
 
   const [displayName, setDisplayName] = useState("");
   const [profileName, setProfileName] = useState("");
@@ -111,8 +148,209 @@ export default function Checkout() {
     );
   }
 
-  return (
-    <main className="min-h-screen bg-[#120b08] font-mono text-[#f4e9d9]">
+
+return (
+  <>
+    {/* MOBILE - PAGAMENTO COM CARTEIRA           */}
+
+    <main className="flex min-h-dvh flex-col bg-[#140d0a] px-7 pb-8 pt-8 font-mono text-[#f4e9d9] md:hidden">
+
+      {/* CABEÇALHO MOBILE */}
+      <div className="relative mb-7 flex h-10 items-center justify-center">
+        <Link
+          to="/cart"
+          aria-label="Voltar ao carrinho"
+          className="absolute left-0 flex h-9 w-9 items-center justify-center rounded-full bg-[#302017] text-[#b99b79]"
+        >
+          <ChevronLeft size={20} />
+        </Link>
+
+        <h1 className="text-center text-[18px] font-bold">
+          Pagamento com carteira
+        </h1>
+      </div>
+
+      <form
+        onSubmit={handleCheckout}
+        className="flex flex-1 flex-col"
+      >
+        {/* CARTEIRAS CADASTRADAS */}
+        <section>
+          <div className="mb-4 flex items-center justify-between gap-2">
+            <h2 className="text-[14px] font-bold">
+              Carteira cadastrada
+            </h2>
+
+            <Link
+              to="/wallets"
+              className="text-[12px] font-bold text-[#d9904b]"
+            >
+              Trocar carteira
+            </Link>
+          </div>
+
+          <div className="space-y-4">
+            {savedWallets.length === 0 ? (
+              <div className="rounded-2xl bg-[#241710] p-4">
+                <p className="text-[12px] leading-5 text-[#b99b79]">
+                  Nenhuma carteira cadastrada.
+                </p>
+
+                <Link
+                  to="/wallets"
+                  className="mt-3 inline-block text-[12px] font-bold text-[#d9904b]"
+                >
+                  Adicionar carteira
+                </Link>
+              </div>
+            ) : (
+              savedWallets.map((savedWallet) => (
+                <div
+                  key={savedWallet.id}
+                  className="flex min-h-[92px] items-center gap-3 rounded-2xl bg-gradient-to-r from-[#291c14] to-[#21150f] px-4 py-3"
+                >
+                  <label className="flex min-w-0 flex-1 cursor-pointer items-center gap-4">
+                    <input
+                      type="radio"
+                      name="mobile-saved-wallet"
+                      checked={
+                        selectedWalletId === savedWallet.id
+                      }
+                      onChange={() => {
+                        setSelectedWalletId(savedWallet.id);
+                        setWalletAddress(savedWallet.address);
+                      }}
+                      className="shrink-0 accent-[#d9904b]"
+                    />
+
+                    <div className="min-w-0 flex-1">
+                      <h3 className="mb-1 truncate text-[14px] font-bold">
+                        {savedWallet.name}
+                      </h3>
+
+                      <p className="truncate text-[12px] text-[#b99b79]">
+                        {savedWallet.address.length > 18
+                          ? `${savedWallet.address.slice(0, 6)}...${savedWallet.address.slice(-4)}`
+                          : savedWallet.address}
+                      </p>
+
+                      <p className="mt-1 text-[11px] text-[#b99b79]">
+                        {savedWallet.network || "Endereço cadastrado"}
+                      </p>
+                    </div>
+                  </label>
+
+                  <Link
+                    to="/wallets"
+                    aria-label="Gerenciar carteira"
+                    className="text-[#94775f]"
+                  >
+                    <MoreVertical size={18} />
+                  </Link>
+                </div>
+              ))
+            )}
+          </div>
+        </section>
+
+        {/* CARTEIRA E REDE */}
+        <section className="mt-5">
+          <h2 className="mb-4 text-[14px] font-bold">
+            Carteira e rede
+          </h2>
+
+          <div className="space-y-4">
+            {[
+              {
+                id: "walletconnect",
+                label: "WalletConnect",
+                symbol: "W",
+              },
+              {
+                id: "metamask",
+                label: "MetaMask",
+                symbol: "M",
+              },
+              {
+                id: "coinbase",
+                label: "Coinbase Wallet",
+                symbol: "C",
+              },
+            ].map((option) => (
+              <label
+                key={option.id}
+                className="flex min-h-[64px] cursor-pointer items-center gap-3 rounded-2xl bg-gradient-to-r from-[#291c14] to-[#21150f] px-4"
+              >
+                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#38251a] text-[13px] font-bold text-[#d9904b]">
+                  {option.id === "coinbase" ? (
+                    <Wallet size={19} />
+                  ) : (
+                    option.symbol
+                  )}
+                </span>
+
+                <span className="flex-1 text-[12px]">
+                  {option.label}
+                </span>
+
+                <input
+                  type="radio"
+                  name="mobile-wallet-provider"
+                  checked={wallet === option.id}
+                  onChange={() => {
+                    setWallet(option.id);
+                    setWalletType(option.id);
+                  }}
+                  className="accent-[#d9904b]"
+                />
+              </label>
+            ))}
+          </div>
+        </section>
+
+        {/* TOTAL */}
+        <div className="mt-5 flex items-center justify-end gap-7 text-[16px] font-bold">
+          <span>Total:</span>
+
+          <span className="text-[#d9904b]">
+            {total.toFixed(3)} ETH
+          </span>
+        </div>
+
+        {/* MENSAGEM DE ERRO */}
+        {error && (
+          <p
+            role="alert"
+            className="mt-4 text-[12px] text-red-400"
+          >
+            {error}
+          </p>
+        )}
+
+        {/* BOTÃO DE CONFIRMAÇÃO */}
+        <div className="mt-auto pt-10">
+          <p className="mb-3 text-center text-[10px] leading-4 text-[#957a61]">
+            Pagamento demonstrativo. Nenhuma transação real
+            será realizada.
+          </p>
+
+          <button
+            type="submit"
+            disabled={orderMutation.isPending}
+            className="flex h-[60px] w-full items-center justify-center rounded-full bg-gradient-to-r from-[#d9904b] to-[#b77a43] text-[14px] font-bold text-[#140d0a] transition-colors hover:brightness-110 disabled:opacity-50"
+          >
+            {orderMutation.isPending
+              ? "Processando..."
+              : "Confirmar compra"}
+          </button>
+        </div>
+      </form>
+    </main>
+
+    {/* DESKTOP - PAGAMENTO ORIGINAL              */}
+
+    <main className="hidden min-h-screen bg-[#120b08] font-mono text-[#f4e9d9] md:block">
+
       <div className="mx-auto max-w-[1200px] px-4 pb-20 pt-10 sm:px-6 lg:px-0">
         {/* CAMINHO */}
         <nav
@@ -488,5 +726,6 @@ export default function Checkout() {
       <Footer />
 
     </main>
+      </>
   );
 }
