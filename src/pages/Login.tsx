@@ -61,10 +61,11 @@ export default function Login() {
 
   // ESTILO DOS CAMPOS
   const inputClass =
-    "h-[40px] w-full rounded-sm border border-[#493022] " +
-    "bg-[#241612] px-3 text-[12px] text-[#f4e9d9] " +
+    "h-[50px] w-full rounded-[8px] border border-[#493022] " +
+    "bg-transparent px-4 text-[13px] text-[#f4e9d9] " +
     "placeholder:text-[#957a61] outline-none transition-colors " +
-    "focus:border-[#d9904b]";
+    "focus:border-[#d9904b] " +
+    "md:h-[40px] md:rounded-sm md:bg-[#241612] md:px-3 md:text-[12px]";
 
   const socialButtonClass =
     "flex h-[38px] w-full items-center justify-center gap-3 " +
@@ -72,30 +73,48 @@ export default function Login() {
     "text-[12px] text-[#c8ad92] disabled:cursor-not-allowed";
 
   return (
-    <div className="fixed inset-0 z-[100] flex items-start justify-center overflow-y-auto bg-black/40 px-4 pb-8 pt-10 font-mono text-[#f4e9d9] sm:pt-[160px]">
+    <div className="fixed inset-0 z-[100] flex items-start justify-center overflow-y-auto bg-[#140d0a] font-mono text-[#f4e9d9] md:bg-black/40 md:px-4 md:pb-8 md:pt-[160px]">
 
       {/* MODAL DE LOGIN */}
       <section
         role="dialog"
         aria-modal="true"
-        aria-labelledby="login-title"
-        className="relative flex min-h-[600px] w-full max-w-[500px] flex-col border border-[#493022] bg-[#241612] shadow-2xl"
+        aria-label="Entrar na KURIO"
+        className="relative flex min-h-dvh w-full flex-col bg-[#140d0a] md:min-h-[600px] md:max-w-[500px] md:border md:border-[#493022] md:bg-[#241612] md:shadow-2xl"
       >
 
         {/* BOTÃO FECHAR */}
         <Link
           to="/"
           aria-label="Fechar login"
-          className="absolute right-4 top-4 text-[#b99b79] transition-colors hover:text-[#d9904b]"
+          className="absolute right-4 top-4 hidden text-[#b99b79] transition-colors hover:text-[#d9904b] md:block"
         >
           <X size={18} strokeWidth={1.5} />
         </Link>
 
         {/* CONTEÚDO DO MODAL */}
-        <div className="mx-auto w-full max-w-[404px] flex-1 px-5 pb-10 pt-12 sm:px-8">
+        <div className="mx-auto w-full max-w-[480px] flex-1 px-7 pb-6 pt-[80px] md:max-w-[404px] md:px-8 md:pb-10 md:pt-12">
 
-          {/* CABEÇALHO */}
-          <div className="text-center">
+          {/* CABEÇALHO MOBILE */}
+          <div className="text-center md:hidden">
+            <Link
+              to="/"
+              aria-label="KURIO - voltar ao início"
+              className="inline-block text-[32px] font-bold tracking-[0.12em]"
+            >
+              KURIO
+            </Link>
+
+            <h1
+              id="login-title-mobile"
+              className="mt-[76px] text-[20px] font-semibold"
+            >
+              Entrar
+            </h1>
+          </div>
+
+          {/* CABEÇALHO DESKTOP */}
+          <div className="hidden text-center md:block">
             <h1
               id="login-title"
               className="flex items-center justify-center gap-2 text-[16px] font-semibold"
@@ -125,7 +144,7 @@ export default function Login() {
           {/* FORMULÁRIO DE LOGIN */}
           <form
             onSubmit={handleSubmit}
-            className="mt-6"
+            className="mt-8 md:mt-6"
           >
 
             {/* E-MAIL */}
@@ -142,7 +161,7 @@ export default function Login() {
                 name="email"
                 type="email"
                 autoComplete="email"
-                placeholder="Digite seu e-mail"
+                placeholder="contato@email.com"
                 required
                 value={email}
                 onChange={(event) =>
