@@ -93,7 +93,7 @@ export default function Login() {
         </Link>
 
         {/* CONTEÚDO DO MODAL */}
-        <div className="mx-auto w-full max-w-[480px] flex-1 px-7 pb-6 pt-[80px] md:max-w-[404px] md:px-8 md:pb-10 md:pt-12">
+        <div className="mx-auto w-full max-w-[480px] flex-1 px-7 pb-6 pt-[120px] md:max-w-[404px] md:px-8 md:pb-10 md:pt-12">
 
           {/* CABEÇALHO MOBILE */}
           <div className="text-center md:hidden">
@@ -107,7 +107,7 @@ export default function Login() {
 
             <h1
               id="login-title-mobile"
-              className="mt-[76px] text-[20px] font-semibold"
+              className="mt-[72px] text-[20px] font-semibold"
             >
               Entrar
             </h1>
@@ -241,14 +241,14 @@ export default function Login() {
             <button
               type="submit"
               disabled={isSubmitting}
-              className="mt-5 flex h-[44px] w-full items-center justify-center rounded-sm bg-[#d9904b] text-[13px] font-bold text-[#120b08] transition-colors hover:bg-[#e9a869] disabled:cursor-not-allowed disabled:opacity-60"
+              className="mt-9 flex h-[60px] w-full items-center justify-center rounded-[10px] bg-gradient-to-r from-[#d9904b] to-[#bd8049] text-[16px] font-bold text-[#140d0a] transition-colors hover:brightness-110 disabled:cursor-not-allowed disabled:opacity-60 md:mt-5 md:h-[44px] md:rounded-sm md:bg-none md:bg-[#d9904b] md:text-[13px]"
             >
               {isSubmitting ? "Entrando..." : "Entrar"}
             </button>
           </form>
 
           {/* SEPARADOR */}
-          <div className="my-5 flex items-center gap-3">
+          <div className="mb-3 mt-10 flex items-center gap-3 md:my-5">
             <div className="h-px flex-1 bg-[#493022]" />
 
             <span className="whitespace-nowrap text-[11px] text-[#b99b79]">
@@ -314,13 +314,27 @@ export default function Login() {
 
               Continuar com Facebook
             </button>
+
+            
+        {/* CRIAR CONTA MOBILE */}
+        <p className="mt-10 text-center text-[13px] text-[#b99b79] md:hidden">
+          Novo na Kurio?{" "}
+          <Link
+            to="/register"
+            className="text-[#f4e9d9] transition-colors hover:text-[#d9904b]"
+          >
+            Crie uma conta
+          </Link>
+        </p>  
+
           </div>
         </div>
+
 
         {/* BORDA INFERIOR LARANJA */}
         <div
           aria-hidden="true"
-          className="h-[5px] w-full shrink-0 bg-[#d9904b]"
+          className="hidden h-[5px] w-full shrink-0 bg-[#d9904b] md:block"
         />
       </section>
     </div>
