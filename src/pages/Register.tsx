@@ -1,5 +1,4 @@
-﻿
-import { useEffect, useState, type FormEvent } from "react";
+﻿import { useEffect, useState, type FormEvent } from "react";
 import { Link, useNavigate } from "@tanstack/react-router";
 import { Eye, EyeOff, X } from "lucide-react";
 import { register } from "../features/auth/authService";
@@ -90,44 +89,46 @@ export default function Register() {
 
   // ESTILO DOS CAMPOS
   const inputClass =
-    "h-[40px] w-full rounded-sm border border-[#493022] " +
-    "bg-[#241612] px-3 text-[12px] text-[#f4e9d9] " +
+    "h-[50px] md:h-[40px] w-full rounded-lg md:rounded-sm border border-[#493022] " +
+    "bg-[#140D0A] md:bg-[#241612] px-3 text-[12px] text-[#f4e9d9] " +
     "placeholder:text-[#957a61] outline-none transition-colors " +
     "focus:border-[#d9904b]";
 
   const socialButtonClass =
-    "flex h-[38px] w-full items-center justify-center gap-3 " +
+    "flex h-[40px] md:h-[38px] w-full items-center justify-center gap-3 " +
     "rounded-sm border border-[#493022] bg-transparent " +
     "text-[12px] text-[#c8ad92] disabled:cursor-not-allowed";
 
   return (
-    <div className="fixed inset-0 z-[100] flex items-start justify-center overflow-y-auto bg-black/40 px-4 pb-8 pt-10 font-mono text-[#f4e9d9] sm:pt-[160px]">
+    <div className="fixed inset-0 z-[100] flex items-start justify-center overflow-y-auto bg-[#140D0A] md:bg-black/40 px-0 md:px-4 md:pb-8 font-mono text-[#f4e9d9] md:pt-[160px]">
 
       {/* MODAL DE CADASTRO */}
       <section
         role="dialog"
         aria-modal="true"
-        aria-labelledby="register-title"
-        className="relative flex min-h-[650px] w-full max-w-[500px] flex-col border border-[#493022] bg-[#241612] shadow-2xl"
+        aria-label="Criar perfil de colecionador"
+        className="relative flex min-h-dvh md:min-h-[650px] w-full md:max-w-[500px] flex-col bg-[#140D0A] md:border md:border-[#493022] md:bg-[#241612] md:shadow-2xl"
       >
 
         {/* BOTÃO FECHAR */}
         <Link
           to="/"
           aria-label="Fechar cadastro"
-          className="absolute right-4 top-4 text-[#b99b79] transition-colors hover:text-[#d9904b]"
+          className="absolute right-4 top-4 hidden md:block text-[#b99b79] transition-colors hover:text-[#d9904b]"
         >
           <X size={18} strokeWidth={1.5} />
         </Link>
 
         {/* CONTEÚDO DO MODAL */}
-        <div className="mx-auto w-full max-w-[404px] flex-1 px-5 pb-10 pt-12 sm:px-8">
+        <div className="mx-auto w-full md:max-w-[404px] flex-1 px-7 pb-6 pt-[120px] md:px-8 md:pb-10 md:pt-12">
 
           {/* CABEÇALHO */}
           <div className="text-center">
+            <Link to="/" className="block text-[30px] font-bold tracking-[0.12em] md:hidden">KURIO</Link>
+            <h2 className="mt-[76px] text-[18px] font-semibold md:hidden">Criar perfil de colecionador</h2>
             <h1
               id="register-title"
-              className="flex items-center justify-center gap-2 text-[16px] font-semibold"
+              className="hidden items-center justify-center gap-2 text-[16px] font-semibold md:flex"
             >
               <Link
                 to="/login"
@@ -145,7 +146,7 @@ export default function Register() {
               </span>
             </h1>
 
-            <p className="mx-auto mt-8 max-w-[320px] text-[12px] leading-5 text-[#b99b79]">
+            <p className="mx-auto mt-8 hidden md:block max-w-[320px] text-[12px] leading-5 text-[#b99b79]">
               Crie seu perfil de colecionador e comece
               sua jornada na arte digital.
             </p>
@@ -154,7 +155,7 @@ export default function Register() {
           {/* FORMULÁRIO */}
           <form
             onSubmit={handleSubmit}
-            className="mt-6 space-y-3"
+            className="mt-8 md:mt-6 space-y-3"
           >
 
             {/* NOME DO USUÁRIO */}
@@ -331,16 +332,16 @@ export default function Register() {
             <button
               type="submit"
               disabled={isSubmitting}
-              className="flex h-[44px] w-full items-center justify-center rounded-sm bg-[#d9904b] text-[13px] font-bold text-[#120b08] transition-colors hover:bg-[#e9a869] disabled:cursor-not-allowed disabled:opacity-60"
+              className="flex h-[60px] md:h-[44px] w-full items-center justify-center rounded-lg md:rounded-sm bg-gradient-to-r from-[#d9904b] to-[#b77b43] md:bg-none md:bg-[#d9904b] text-[13px] font-bold text-[#120b08] transition-colors hover:bg-[#e9a869] disabled:cursor-not-allowed disabled:opacity-60"
             >
               {isSubmitting
                 ? "Criando conta..."
-                : "Criar conta"}
+                : <><span className="md:hidden">Criar perfil</span><span className="hidden md:inline">Criar conta</span></>}
             </button>
           </form>
 
           {/* SEPARADOR */}
-          <div className="my-5 flex items-center gap-3">
+          <div className="mt-9 mb-3 md:my-5 flex items-center gap-3">
             <div className="h-px flex-1 bg-[#493022]" />
 
             <span className="whitespace-nowrap text-[11px] text-[#b99b79]">
@@ -407,14 +408,19 @@ export default function Register() {
               Continuar com Facebook
             </button>
           </div>
+          <p className="mt-10 text-center text-[13px] text-[#b99b79] md:hidden">
+            Já tem uma conta?{" "}
+            <Link to="/login" className="text-[#f4e9d9] hover:text-[#d9904b]">Entre</Link>
+          </p>
         </div>
 
         {/* BARRA INFERIOR LARANJA */}
         <div
           aria-hidden="true"
-          className="h-[5px] w-full shrink-0 bg-[#d9904b]"
+          className="hidden md:block h-[5px] w-full shrink-0 bg-[#d9904b]"
         />
       </section>
     </div>
   );
 }
+

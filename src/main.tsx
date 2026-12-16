@@ -1,4 +1,3 @@
-
 import React from "react";
 import ReactDOM from "react-dom/client";
 import { QueryClientProvider } from "@tanstack/react-query";
@@ -14,10 +13,8 @@ async function enableMocking() {
   }
 
   const { worker } = await import("./mocks/browser");
+
   await worker.start();
-//   await worker.start({
-//   onUnhandledRequest: "bypass",
-// });
 }
 
 async function bootstrap() {
