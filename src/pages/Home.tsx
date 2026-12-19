@@ -252,16 +252,21 @@ export default function Home() {
         </div>
 
         {/* HERO */}
-        <section className="relative mb-4 overflow-hidden rounded-[28px] bg-gradient-to-br from-[#69452d] via-[#3b261b] to-[#21140f] px-4 pb-3 pt-3 lg:mb-16 lg:rounded-none lg:bg-none lg:px-8 lg:py-10">
+        <section className="relative mb-4 overflow-hidden rounded-[28px] bg-gradient-to-br from-[#69452d] via-[#3b261b] to-[#21140f] px-4 pb-3 pt-3 md:mb-6 md:px-8 md:pb-5 md:pt-5 lg:mb-16 lg:rounded-none lg:bg-none lg:px-8 lg:py-10">
+
           <div className="pointer-events-none absolute -left-16 top-0 h-64 w-64 rounded-full border-[55px] border-[#d9904b]/10 lg:hidden" />
 
-          <div className="relative grid grid-cols-[minmax(0,1.35fr)_minmax(0,1fr)] items-start gap-2 lg:grid-cols-2 lg:items-center lg:gap-8 lg:min-h-[480px]">
+          <div className="relative grid grid-cols-[minmax(0,1.35fr)_minmax(0,1fr)] items-start gap-2 md:items-center md:gap-6 lg:grid-cols-2 lg:gap-8 lg:min-h-[480px]">
+
+            {/* CONTEÚDO DO BANNER */}
             <div className="relative z-10">
-              <p className="mb-1 text-[10px] tracking-wide lg:mb-4 lg:text-sm text-[#f4e9d9]">
+
+              <p className="mb-1 text-[10px] tracking-wide text-[#f4e9d9] md:mb-3 md:text-[13px] lg:mb-4 lg:text-sm">
                 Bem-vindo à Kurio
               </p>
 
-              <h1 className="max-w-xl text-[18px] font-extrabold uppercase leading-snug tracking-wide text-white lg:text-5xl">
+              <h1 className="max-w-xl text-[18px] font-extrabold uppercase leading-snug tracking-wide text-white md:text-[32px] lg:text-5xl">
+
                 <span className="lg:hidden">
                   Seja dono da cultura digital
                 </span>
@@ -269,9 +274,13 @@ export default function Home() {
                 <span className="hidden lg:inline">
                   Seja dono do futuro da arte digital
                 </span>
+
               </h1>
 
-              <p className="mt-2 text-[11px] leading-[17px] text-[#d4b99c] lg:hidden">Descubra NFTs selecionados de criadores do mundo todo.</p>
+              <p className="mt-2 text-[11px] leading-[17px] text-[#d4b99c] md:mt-4 md:text-[14px] md:leading-6 lg:hidden">
+                Descubra NFTs selecionados de criadores do mundo todo.
+              </p>
+
               <p className="mt-5 hidden max-w-md text-sm leading-7 text-[#d4b99c] lg:block">
                 Descubra NFTs selecionados de criadores emergentes e consagrados.
                 Colecione arte digital rara, apoie artistas e tenha uma parte da
@@ -280,44 +289,47 @@ export default function Home() {
 
               <a
                 href="#marketplace"
-                className="mt-1 inline-flex items-center gap-2 font-mono text-[11px] font-extrabold uppercase text-[#d9904b] lg:mt-7 lg:min-h-12 lg:justify-center lg:gap-3 lg:rounded-md lg:bg-[#d9904b] lg:px-7 lg:py-3 lg:text-sm lg:tracking-wide lg:text-[#120b08] lg:hover:bg-[#edaa67]"
+                className="mt-1 inline-flex items-center gap-2 font-mono text-[11px] font-extrabold uppercase text-[#d9904b] md:mt-5 md:min-h-10 md:rounded-md md:bg-[#d9904b] md:px-5 md:py-2 md:text-[12px] md:text-[#120b08] lg:mt-7 lg:min-h-12 lg:justify-center lg:gap-3 lg:px-7 lg:py-3 lg:text-sm lg:tracking-wide lg:hover:bg-[#edaa67]"
               >
                 Explorar <span className="lg:hidden">→</span>
               </a>
+
             </div>
 
+            {/* IMAGENS DO BANNER */}
             <div className="relative mx-auto w-full max-w-[540px]">
+
               <img
                 src={featuredNFT.image}
                 alt={featuredNFT.name}
-                className="block aspect-square w-full rounded-[16px] object-cover lg:aspect-auto lg:h-[470px] lg:rounded-[24px]"
+                className="block aspect-square w-full rounded-[16px] object-cover md:rounded-[20px] lg:aspect-auto lg:h-[470px] lg:rounded-[24px]"
               />
 
               <img
                 src={secondaryNFT.image}
                 alt={secondaryNFT.name}
-                className="absolute -bottom-2 left-2 h-14 w-14 rounded-xl border-2 border-[#3b261b] object-cover lg:hidden"
+                className="absolute -bottom-2 left-2 h-14 w-14 rounded-xl border-2 border-[#3b261b] object-cover md:h-16 md:w-16 lg:hidden"
               />
+
             </div>
+
           </div>
-          {/* <div className="relative mt-3 flex justify-center gap-3 lg:justify-center">
+
+          {/* INDICADORES DO BANNER */}
+          <div className="relative mt-3 flex justify-center gap-1.5 md:mt-5 md:gap-2 lg:gap-3 lg:-mt-10 lg:justify-center">
+
             {[0, 1, 2].map((dot) => (
               <span
                 key={dot}
-                className={`h-1.5 w-1.5 rounded-full lg:h-2.5 lg:w-2.5 ${dot === 0 ? "bg-[#d9904b]" : "bg-[#72513b]"
+                className={`h-1.5 w-1.5 rounded-full md:h-2 md:w-2 lg:h-2.5 lg:w-2.5 ${dot === 0
+                  ? "bg-[#d9904b]"
+                  : "bg-[#72513b]"
                   }`}
               />
             ))}
-          </div> */}
-          <div className="relative mt-3 flex justify-center gap-1.5 lg:gap-3 lg:-mt-10 lg:justify-center">
-            {[0, 1, 2].map((dot) => (
-              <span
-                key={dot}
-                className={`h-1.5 w-1.5 rounded-full lg:h-2.5 lg:w-2.5 ${dot === 0 ? "bg-[#d9904b]" : "bg-[#72513b]"
-                  }`}
-              />
-            ))}
+
           </div>
+
         </section>
 
         {/* MARKETPLACE — Products Desktop / Figma */}
@@ -453,7 +465,11 @@ export default function Home() {
             {/* PRODUCT GRID */}
             <div className="min-w-0">
               <div className="relative mb-3 flex flex-col gap-4 lg:mb-7 border-b border-[#493022] pb-0 xl:flex-row xl:items-end xl:justify-between">
-                <div role="group" aria-label="Categorias do marketplace" className="flex items-center gap-3 overflow-x-auto lg:gap-5">
+                <div
+                  role="group"
+                  aria-label="Categorias do marketplace"
+                  className="flex items-center gap-3 overflow-x-auto md:gap-6 lg:gap-5"
+                >
                   {([
                     ["all", "Todos os NFTs"],
                     ["new", "Novos lançamentos"],
@@ -464,7 +480,7 @@ export default function Home() {
                       type="button"
                       onClick={() => { setActiveTab(value); setPage(1); }}
                       aria-pressed={activeTab === value}
-                      className={`shrink-0 border-b-2 pb-1 text-[11px] transition-colors lg:pb-3 lg:text-sm ${activeTab === value
+                      className={`shrink-0 border-b-2 pb-1 text-[11px] transition-colors md:pb-3 md:text-[14px] lg:pb-3 lg:text-sm ${activeTab === value  
                         ? "border-[#d9904b] font-bold text-[#d9904b]"
                         : "border-transparent text-[#f4e9d9] hover:text-[#d9904b]"
                         }`}
