@@ -480,7 +480,7 @@ export default function Home() {
                       type="button"
                       onClick={() => { setActiveTab(value); setPage(1); }}
                       aria-pressed={activeTab === value}
-                      className={`shrink-0 border-b-2 pb-1 text-[11px] transition-colors md:pb-3 md:text-[14px] lg:pb-3 lg:text-sm ${activeTab === value  
+                      className={`shrink-0 border-b-2 pb-1 text-[11px] transition-colors md:pb-3 md:text-[14px] lg:pb-3 lg:text-sm ${activeTab === value
                         ? "border-[#d9904b] font-bold text-[#d9904b]"
                         : "border-transparent text-[#f4e9d9] hover:text-[#d9904b]"
                         }`}
@@ -513,12 +513,20 @@ export default function Home() {
 
               {filteredNFTs.length > 0 ? (
                 <>
-                  <div className="grid grid-cols-2 items-start gap-x-3 gap-y-4 pb-8 lg:grid-cols-3 lg:gap-x-6 lg:gap-y-10 lg:pb-0">
+                  <div className="grid grid-cols-2 items-start gap-x-3 gap-y-4 pb-8 md:grid-cols-3 md:gap-x-4 md:gap-y-6 lg:grid-cols-3 lg:gap-x-6 lg:gap-y-10 lg:pb-0">
+
                     {visibleNFTs.map((nft, index) => (
-                      <div key={nft.id} className={`min-w-0 ${index % 2 === 1 ? "translate-y-8 lg:translate-y-0" : ""}`}>
+                      <div
+                        key={nft.id}
+                        className={`min-w-0 ${index % 2 === 1
+                            ? "translate-y-8 md:translate-y-0"
+                            : ""
+                          }`}
+                      >
                         <NFTCard nft={nft} />
                       </div>
                     ))}
+
                   </div>
                   {filteredNFTs.length > 0 && (
                     <nav aria-label="Paginação de NFTs" className="mt-10 flex items-center justify-center gap-2 border-t border-[#493022] pt-6">
