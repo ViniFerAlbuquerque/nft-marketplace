@@ -243,8 +243,8 @@ export default function Cart() {
 
       {/* ================= DESKTOP ================= */}
 
-      <main className="hidden min-h-screen bg-[#120b08] font-mono text-[#f4e9d9] md:block">
-        <div className="mx-auto max-w-[1200px] px-4 pb-16 pt-10 sm:px-6 lg:px-0">
+          <main className="hidden min-h-screen bg-[#120b08] font-mono text-[#f4e9d9] md:block md:pb-[calc(120px+env(safe-area-inset-bottom))] lg:pb-0">
+        <div className="mx-auto max-w-[1200px] px-4 pb-8 pt-6 md:px-6 lg:px-8 lg:pb-16 lg:pt-10 xl:px-0">
           {/* CAMINHO */}
           <nav className="mb-5 flex items-center gap-2 text-[12px]">
             <Link to="/" className="hover:text-[#d9904b]">
@@ -263,7 +263,7 @@ export default function Cart() {
           </nav>
 
           {/* CARRINHO E RESUMO */}
-          <div className="grid items-start gap-10 lg:grid-cols-[minmax(0,1fr)_340px] lg:gap-12">
+          <div className="grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_340px] lg:gap-12">
             <section aria-label="NFTs no carrinho">
               <div className="grid grid-cols-[minmax(0,1fr)_95px_90px_95px_30px] gap-2 border-b border-[#805337] pb-3 text-[12px] font-bold max-sm:hidden">
                 <span>NFTs</span>
@@ -462,7 +462,7 @@ export default function Cart() {
           </div>
 
           {/* COLECIONADORES TAMBÉM VIRAM */}
-          <section className="mt-24 mb-20">
+          <section className="mt-12 mb-6 lg:mt-24 lg:mb-20">
             <h2 className="mb-7 text-[14px] font-bold text-[#d9904b]">
               Colecionadores também viram
             </h2>
@@ -506,8 +506,8 @@ export default function Cart() {
                   aria-label={`Exibir grupo ${page + 1} de NFTs`}
                   aria-pressed={relatedPage === page}
                   className={`h-[8px] w-[8px] rounded-full transition-colors ${relatedPage === page
-                      ? "bg-[#d9904b]"
-                      : "border border-[#d9904b] bg-transparent"
+                    ? "bg-[#d9904b]"
+                    : "border border-[#d9904b] bg-transparent"
                     } disabled:cursor-default`}
                 />
               ))}

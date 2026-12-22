@@ -22,14 +22,13 @@ export default function Header() {
     pathname === "/login" ||
     pathname === "/register";
 
-const hideMobileNav =
-  pathname.startsWith("/nft/") ||
-  pathname.startsWith("/orders/") ||
-  pathname === "/cart" ||
-  pathname === "/checkout" ||
-  pathname === "/login" ||
-  pathname === "/register";
-    
+  const hideMobileNav =
+    pathname.startsWith("/nft/") ||
+    pathname.startsWith("/orders/") ||
+    pathname === "/checkout" ||
+    pathname === "/login" ||
+    pathname === "/register";
+
   const mobileIconClass =
     "flex h-12 w-12 items-center justify-center " +
     "transition-colors hover:text-[#d9904b]";
@@ -116,7 +115,8 @@ const hideMobileNav =
         <>
           <nav
             aria-label="Navegação mobile"
-            className="fixed inset-x-0 bottom-0 z-50 rounded-t-[32px] bg-[#241612] px-4 pb-[env(safe-area-inset-bottom)] lg:hidden"
+            className={`fixed inset-x-0 bottom-0 z-50 rounded-t-[32px] bg-[#241612] px-4 pb-[env(safe-area-inset-bottom)] ${isCart ? "hidden md:block lg:hidden" : "lg:hidden"
+              }`}
           >
             <div className="relative mx-auto grid h-[88px] max-w-[480px] grid-cols-5 items-center justify-items-center">
 
@@ -124,11 +124,10 @@ const hideMobileNav =
               <Link
                 to="/"
                 aria-label="Início"
-                className={`${mobileIconClass} ${
-                  isHome
+                className={`${mobileIconClass} ${isHome
                     ? "text-[#d9904b]"
                     : "text-[#b99b79]"
-                }`}
+                  }`}
               >
                 <House
                   size={22}
@@ -161,11 +160,10 @@ const hideMobileNav =
               <Link
                 to="/cart"
                 aria-label="Carrinho"
-                className={`${mobileIconClass} ${
-                  isCart
+                className={`${mobileIconClass} ${isCart
                     ? "text-[#d9904b]"
                     : "text-[#b99b79]"
-                }`}
+                  }`}
               >
                 <ShoppingCart size={22} />
               </Link>
@@ -174,11 +172,10 @@ const hideMobileNav =
               <Link
                 to="/profile"
                 aria-label="Meu perfil"
-                className={`${mobileIconClass} ${
-                  isProfile
+                className={`${mobileIconClass} ${isProfile
                     ? "text-[#d9904b]"
                     : "text-[#b99b79]"
-                }`}
+                  }`}
               >
                 <UserRound size={22} />
               </Link>
